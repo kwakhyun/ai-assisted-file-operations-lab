@@ -1,0 +1,26 @@
+{
+  "name": "ai-assisted-file-operations-lab",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI-assisted frontend systems portfolio for large-scale file operations",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:queue": "npm run dev --workspace @file-operations-lab/queue-upload",
+    "dev:explorer": "npm run dev --workspace @file-operations-lab/virtual-file-explorer",
+    "dev:chunk": "npm run dev --workspace @file-operations-lab/resumable-chunk-upload",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "verify": "npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "msw": {
+    "workerDirectory": [
+      "apps/queue-upload/public",
+      "apps/resumable-chunk-upload/public"
+    ]
+  }
+}

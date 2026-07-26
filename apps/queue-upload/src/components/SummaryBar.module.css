@@ -1,0 +1,36 @@
+.summary {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  background: #d7dee8;
+}
+
+.summary > div {
+  min-width: 0;
+  padding: 14px 16px;
+  background: #ffffff;
+}
+
+.summary span {
+  display: block;
+  margin-bottom: 6px;
+  color: #68778f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.summary strong {
+  color: #172033;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+@media (max-width: 860px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

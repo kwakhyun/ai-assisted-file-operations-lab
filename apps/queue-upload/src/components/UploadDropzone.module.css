@@ -1,0 +1,71 @@
+.dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 148px;
+  border: 1px dashed #9fb0c8;
+  border-radius: 8px;
+  padding: 24px;
+  background: #ffffff;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.dragging {
+  border-color: #2563eb;
+  background: #eef5ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.copy strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #172033;
+  font-size: 20px;
+}
+
+.copy span {
+  color: #64748b;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.actions button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 760px) {
+  .dropzone {
+    display: block;
+  }
+
+  .actions {
+    justify-content: flex-start;
+    margin-top: 18px;
+  }
+}

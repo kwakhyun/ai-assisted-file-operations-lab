@@ -1,0 +1,655 @@
+:root {
+  color: #172033;
+  background: #eef2f6;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.appShell {
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.appShell.sidebarCollapsed {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.sidebar {
+  display: flex;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid #d7dee8;
+  background: #f8fafc;
+}
+
+.sidebar.collapsed {
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  flex: none;
+  border-bottom: 1px solid #d7dee8;
+  padding: 0 18px;
+  color: #1f3c5f;
+}
+
+.sidebar.collapsed .brand {
+  width: 100%;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.brandIcon {
+  flex: none;
+}
+
+.brandText {
+  min-width: 0;
+  flex: 1;
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand strong {
+  font-size: 15px;
+}
+
+.brand span {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.sidebarToggle {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+}
+
+.sidebarToggle:hover {
+  background: #e8eef6;
+  color: #172033;
+}
+
+.sidebarToggle:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.sidebarToggle:disabled:hover {
+  background: #ffffff;
+  color: #475569;
+}
+
+.sidebar.collapsed .brandIcon,
+.sidebar.collapsed .brandText {
+  display: none;
+}
+
+.folderTree {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 10px 8px 18px;
+}
+
+.folderTreeRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 34px;
+  border-radius: 8px;
+}
+
+.folderTreeRow[draggable="true"] {
+  cursor: grab;
+}
+
+.folderTreeRow[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.folderTreeRow.active {
+  background: #dbeafe;
+}
+
+.folderTreeRow.dropTarget {
+  outline: 2px solid #2563eb;
+  background: #eff6ff;
+}
+
+.treeTwist,
+.treeFolderButton {
+  border: 0;
+  background: transparent;
+  color: #334155;
+}
+
+.treeTwist {
+  display: inline-grid;
+  width: 24px;
+  height: 28px;
+  place-items: center;
+  border-radius: 6px;
+}
+
+.treeTwist:hover,
+.treeFolderButton:hover {
+  background: #e8eef6;
+}
+
+.treeFolderButton {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  border-radius: 6px;
+  padding: 0 6px;
+  text-align: left;
+}
+
+.treeFolderButton span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content {
+  display: grid;
+  min-width: 0;
+  min-height: 100vh;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.breadcrumb button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 6px;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.breadcrumb button:hover {
+  background: #e8eef6;
+  color: #172033;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.selectionSummary {
+  min-width: 172px;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #ffffff;
+  text-align: right;
+}
+
+.selectionSummary strong,
+.selectionSummary span {
+  display: block;
+}
+
+.selectionSummary strong {
+  color: #2563eb;
+  font-size: 22px;
+}
+
+.selectionSummary span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.searchBox {
+  display: flex;
+  min-width: 260px;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #ffffff;
+  color: #64748b;
+}
+
+.searchBox input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  color: #172033;
+}
+
+.toolbar select {
+  min-width: 102px;
+  height: 40px;
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 38px 0 14px;
+  background:
+    linear-gradient(45deg, transparent 50%, #172033 50%) calc(100% - 18px) 16px / 7px 7px no-repeat,
+    linear-gradient(135deg, #172033 50%, transparent 50%) calc(100% - 13px) 16px / 7px 7px no-repeat,
+    #ffffff;
+  color: #172033;
+  font-weight: 700;
+}
+
+.sortGroup,
+.segmented,
+.iconToggle {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.sortGroup button,
+.segmented button,
+.iconToggle button {
+  min-height: 38px;
+  border: 0;
+  border-left: 1px solid #e2e8f0;
+  padding: 0 14px;
+  background: transparent;
+  color: #475569;
+  font-weight: 800;
+}
+
+.sortGroup button:first-child,
+.segmented button:first-child,
+.iconToggle button:first-child {
+  border-left: 0;
+}
+
+.sortGroup button.active,
+.segmented button.active,
+.iconToggle button.active {
+  background: #1f3c5f;
+  color: #ffffff;
+}
+
+.iconToggle button {
+  display: grid;
+  width: 44px;
+  place-items: center;
+  padding: 0;
+}
+
+.metaLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.metaLine span {
+  border: 1px solid #d7dee8;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: #ffffff;
+}
+
+.browserPanel {
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.browserEmpty {
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  padding: 32px;
+  background: #ffffff;
+  color: #64748b;
+  text-align: center;
+}
+
+.browserEmpty strong,
+.browserEmpty span {
+  display: block;
+}
+
+.browserEmpty strong {
+  color: #172033;
+  font-size: 18px;
+}
+
+.browserEmpty span {
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+.listHeader,
+.fileRow {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) 140px 124px 140px;
+  align-items: center;
+  column-gap: 18px;
+}
+
+.listHeader {
+  height: 42px;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 20px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.headerSortButton {
+  display: inline-flex;
+  min-width: 0;
+  width: 100%;
+  height: 42px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 900;
+  text-align: left;
+}
+
+.headerSortButton:hover,
+.headerSortButton.active {
+  color: #1f3c5f;
+}
+
+.headerSortButton svg {
+  flex: none;
+  color: #94a3b8;
+}
+
+.headerSortButton.active svg {
+  color: #2563eb;
+}
+
+.virtualViewport,
+.virtualGridViewport {
+  overflow: auto;
+  height: calc(100vh - 244px);
+  min-height: 420px;
+}
+
+.virtualCanvas {
+  position: relative;
+  width: 100%;
+}
+
+.virtualListRow,
+.virtualGridRow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.virtualGridRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.fileRow {
+  height: 58px;
+  border-bottom: 1px solid #edf2f7;
+  padding: 0 20px;
+  color: #172033;
+}
+
+.fileRow:hover,
+.fileCard:hover {
+  background: #f8fafc;
+}
+
+.fileRow.selected,
+.fileCard.selected {
+  background: #dbeafe;
+}
+
+.fileRow.dropTarget,
+.fileCard.dropTarget {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  background: #eff6ff;
+}
+
+.nameCell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 14px;
+}
+
+.nodeIcon {
+  display: inline-flex;
+  width: 28px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #2563eb;
+}
+
+.expandButton {
+  display: inline-grid;
+  width: 22px;
+  height: 24px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+}
+
+.expandButton:hover {
+  background: #cbd5e1;
+}
+
+.fileName {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fileName strong,
+.fileName span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileName strong {
+  color: #172033;
+  line-height: 1.2;
+}
+
+.fileName span,
+.typeCell,
+.sizeCell,
+.dateCell {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.typeCell,
+.sizeCell,
+.dateCell {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+mark {
+  border-radius: 4px;
+  background: #fef08a;
+  color: inherit;
+}
+
+.fileCard {
+  display: grid;
+  min-height: 138px;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  border: 1px solid #d7dee8;
+  border-radius: 8px;
+  padding: 14px;
+  background: #ffffff;
+}
+
+.fileCard .fileName {
+  display: grid;
+}
+
+.fileCard .fileName strong,
+.fileCard .fileName span {
+  display: block;
+}
+
+.fileCard .fileName span {
+  margin-top: 5px;
+}
+
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 980px) {
+  .appShell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .topbar {
+    display: block;
+  }
+
+  .selectionSummary {
+    margin-top: 12px;
+    text-align: left;
+  }
+
+  .listHeader,
+  .fileRow {
+    grid-template-columns: minmax(220px, 1fr) 90px 92px;
+  }
+
+  .dateCell,
+  .dateHeader {
+    display: none;
+  }
+}
